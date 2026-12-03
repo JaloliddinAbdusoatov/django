@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klient Profili - {{ user.username }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="hero-banner text-center">
+        <div class="container">
+            <div class="mb-3">
+                <span class="jdu-logo-pill">
+                    <img src="{% static 'images/jdu_logo.svg' %}" alt="JDU Logotipi" class="jdu-logo-img">
+                </span>
+            </div>
+            <h1 class="display-6 fw-bold mb-2">
+                <i class="bi bi-person-circle me-2"></i> Klient Profili: {{ user.username }}
+            </h1>
+            <div class="d-inline-flex p-1 nav-glass-wrap rounded-pill shadow-sm flex-wrap justify-content-center mt-2">
+                <ul class="nav nav-pills">
+                    <li class="nav-item">
+                        <a href="{% url 'restaurant:menu_list' %}" class="nav-link rounded-pill px-3">
+                            <i class="bi bi-list-ul me-1"></i> Menyu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'restaurant:wishlist_list' %}" class="nav-link rounded-pill px-3">
+                            <i class="bi bi-heart-fill text-danger me-1"></i> Sevimlilar ({{ wishlist_items|length }})
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'restaurant:order_list' %}" class="nav-link rounded-pill px-3">
+                            <i class="bi bi-bag-check-fill me-1"></i> Buyurtmalar ({{ orders|length }})
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'restaurant:client_profile' %}" class="nav-link rounded-pill px-3 active">
+                            <i class="bi bi-person-circle me-1"></i> Profilim
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4" style="max-width: 900px;">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square text-primary me-2"></i> Shaxsiy ma'lumotlar</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Foydalanuvchi nomi</label>
+                                <input type="text" class="form-control" value="{{ user.username }}" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.phone.label }}</label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.address.label }}</label>
+                                {{ form.address }}
+                            </div>
+                            <button type="submit" class="btn btn-primary rounded-pill px-4">
+                                <i class="bi bi-save me-1"></i> Saqlash
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-heart-fill text-danger me-2"></i> Sevimlilar</h5>
+                        <a href="{% url 'restaurant:wishlist_list' %}" class="btn btn-sm btn-outline-primary rounded-pill">Barchasi</a>
+                    </div>
+                    <div class="card-body">
+                        {% for w in wishlist_items|slice:":3" %}
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <a href="{% url 'restaurant:menu_detail' w.menu_item.id %}" class="text-decoration-none fw-semibold">
+                                {{ w.menu_item.name }}
+                            </a>
+                            <span class="text-muted">{{ w.menu_item.price }} so'm</span>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted mb-0">Sevimlilar ro'yxati bo'sh.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-bag-check-fill text-success me-2"></i> So'nggi buyurtmalar</h5>
+                        <a href="{% url 'restaurant:order_list' %}" class="btn btn-sm btn-outline-primary rounded-pill">Barchasi</a>
+                    </div>
+                    <div class="card-body">
+                        {% for order in orders|slice:":3" %}
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <div>
+                                <span class="fw-semibold">Buyurtma #{{ order.id }}</span>
+                                <span class="badge bg-info text-dark ms-1">{{ order.get_status_display }}</span>
+                            </div>
+                            <span class="fw-bold">{{ order.total_price }} so'm</span>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted mb-0">Hozircha buyurtmalar yo'q.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/ui3d.js' %}"></script>
+</body>
+</html>

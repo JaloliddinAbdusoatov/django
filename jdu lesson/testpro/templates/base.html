@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Sayt{% endblock %}</title>
+</head>
+<body>
+
+  {% if user.is_authenticated %}
+    <p>
+      Salom, {{ user.username }} |
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+    </p>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Chiqish</button>
+    </form>
+  {% else %}
+    <p>
+      <a href="{% url 'login' %}">Kirish</a> |
+      <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+    </p>
+  {% endif %}
+
+  <hr>
+
+  {% block content %}{% endblock %}
+
+</body>
+</html>

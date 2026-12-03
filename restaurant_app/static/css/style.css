@@ -1,0 +1,629 @@
+/* ==========================================================================
+   Restoran Menyusi — Zamonaviy 3D UI/UX Dizayn Tizimi
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --brand-dark: #0b132b;
+    --brand-primary: #1c2541;
+    --brand-accent: #3a86ff;
+    --brand-cyan: #06b6d4;
+    --brand-amber: #f59e0b;
+    --brand-green: #10b981;
+    --brand-rose: #f43f5e;
+    --brand-bg: #eef2f9;
+    --surface: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(226, 232, 240, 0.9);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-3d:
+        0 18px 38px -12px rgba(15, 23, 42, 0.16),
+        0 6px 14px -6px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --shadow-3d-hover:
+        0 28px 54px -14px rgba(15, 23, 42, 0.24),
+        0 12px 24px -8px rgba(58, 134, 255, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(58, 134, 255, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+        var(--brand-bg);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- 3D Hero Banner & Floating Orbs --- */
+.hero-banner {
+    background: linear-gradient(135deg, #090e21 0%, #162447 50%, #1f4068 100%);
+    color: #ffffff;
+    padding: 2.5rem 1rem 3rem;
+    border-radius: 0 0 34px 34px;
+    margin-bottom: 2.25rem;
+    box-shadow:
+        0 20px 45px rgba(9, 14, 33, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+    position: relative;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.hero-banner::before,
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+    animation: floatOrb3d 9s ease-in-out infinite;
+}
+
+.hero-banner::before {
+    width: 260px;
+    height: 260px;
+    top: -90px;
+    left: -60px;
+    background: radial-gradient(circle at 35% 35%, rgba(58, 134, 255, 0.48), rgba(58, 134, 255, 0.04) 70%);
+}
+
+.hero-banner::after {
+    width: 300px;
+    height: 300px;
+    bottom: -120px;
+    right: -70px;
+    background: radial-gradient(circle at 35% 35%, rgba(6, 182, 212, 0.42), rgba(245, 158, 11, 0.06) 72%);
+    animation-delay: -4.5s;
+}
+
+@keyframes floatOrb3d {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(18px, -16px, 30px) scale(1.06);
+    }
+}
+
+.jdu-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 0.5rem 1.15rem;
+    border-radius: 16px;
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.25),
+        0 3px 0 rgba(203, 213, 225, 0.85);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    transform-style: preserve-3d;
+}
+
+.jdu-logo-pill:hover {
+    transform: translateY(-4px) rotateX(8deg);
+    box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.32),
+        0 5px 0 rgba(203, 213, 225, 0.9);
+}
+
+.jdu-logo-img {
+    height: 38px;
+    width: auto;
+    display: block;
+}
+
+.jdu-logo-card-img {
+    height: 32px;
+    width: auto;
+    display: block;
+}
+
+/* --- 3D Glassmorphic Navigation --- */
+.nav-glass-wrap {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    position: relative;
+    z-index: 2;
+}
+
+.nav-pills .nav-link {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+    transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nav-pills .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: var(--brand-dark);
+    font-weight: 700;
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.22),
+        0 3px 0 #cbd5e1;
+}
+
+/* --- 3D Tactile Buttons --- */
+.btn-3d,
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-danger,
+.btn-danger {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-primary,
+.btn-success,
+.btn-danger {
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-danger:hover,
+.btn-outline-primary:hover,
+.btn-outline-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+}
+
+.btn-primary:active,
+.btn-success:active,
+.btn-danger:active {
+    transform: translateY(1px);
+}
+
+/* --- 10-Hafta Showcase Card (3D Depth) --- */
+.media-showcase-card {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-3d);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.media-showcase-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-3d-hover);
+}
+
+.media-showcase-card::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, #052460 0%, #3a86ff 38%, #06b6d4 70%, #f59e0b 100%);
+}
+
+.profile-avatar-frame {
+    width: 150px;
+    height: 185px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    padding: 4px;
+    background: linear-gradient(145deg, #052460, #00acd4);
+    box-shadow:
+        0 12px 24px rgba(5, 36, 96, 0.22),
+        0 4px 0 rgba(5, 36, 96, 0.15);
+    transition: transform 0.35s ease;
+}
+
+.profile-avatar-frame:hover {
+    transform: perspective(600px) rotateY(6deg) rotateX(3deg);
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 14px;
+    display: block;
+    background-color: #e2e8f0;
+}
+
+.jdu-badge-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: #f8fafc;
+    border: 1px solid var(--card-border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+}
+
+.video-container {
+    background-color: #0f172a;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+}
+
+.showcase-video {
+    width: 100%;
+    max-height: 270px;
+    display: block;
+    background-color: #0f172a;
+    object-fit: contain;
+}
+
+.static-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--brand-accent);
+    background-color: rgba(58, 134, 255, 0.12);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+}
+
+/* --- Search & Filter Toolbar --- */
+.filter-bar-3d {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-3d);
+}
+
+.filter-pill-btn {
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.filter-pill-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-accent);
+    color: var(--brand-accent);
+}
+
+.filter-pill-btn.active {
+    background: linear-gradient(135deg, var(--brand-accent), #2563eb);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(58, 134, 255, 0.32);
+}
+
+/* --- Interactive 3D Menu Cards --- */
+.tilt-3d-wrapper {
+    perspective: 1100px;
+}
+
+.card-menu {
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: var(--shadow-3d);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    will-change: transform;
+}
+
+.card-menu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.36),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.card-menu:hover::after {
+    opacity: 1;
+}
+
+.card-menu:hover {
+    box-shadow: var(--shadow-3d-hover);
+    border-color: rgba(58, 134, 255, 0.4);
+}
+
+.card-menu .card-body {
+    transform: translateZ(16px);
+}
+
+.category-badge {
+    background: linear-gradient(135deg, rgba(58, 134, 255, 0.14), rgba(6, 182, 212, 0.14));
+    color: #1d4ed8;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    display: inline-block;
+    border: 1px solid rgba(58, 134, 255, 0.2);
+}
+
+.price-tag {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--brand-green);
+}
+
+.btn-detail {
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- 3D Table, Detail, Profile, Order Cards --- */
+.menu-table-card,
+.detail-card,
+.card.shadow-sm {
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--shadow-3d) !important;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.menu-table-card .table thead th {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.price-badge {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--brand-green);
+}
+
+.id-badge {
+    background: linear-gradient(135deg, #334155, #0f172a);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.form-card {
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: var(--shadow-3d);
+    border: 1px solid var(--card-border);
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 0.25rem rgba(58, 134, 255, 0.18);
+}
+
+.error-badge {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border-left: 4px solid #dc3545;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-top: 6px;
+}
+
+.help-text {
+    font-size: 0.82rem;
+    color: #6c757d;
+    margin-top: 4px;
+}
+
+/* --- 3D Auth Pages (Login & Register) --- */
+body.auth-login-page,
+body.auth-register-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    perspective: 1200px;
+    position: relative;
+    overflow: hidden;
+}
+
+body.auth-login-page {
+    background:
+        radial-gradient(circle at 20% 25%, rgba(58, 134, 255, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.45), transparent 45%),
+        linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+}
+
+body.auth-register-page {
+    background:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(6, 182, 212, 0.45), transparent 45%),
+        linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+}
+
+.login-card,
+.register-card {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 26px;
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.42),
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    width: 100%;
+    transform-style: preserve-3d;
+    animation: cardPop3d 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardPop3d {
+    from {
+        opacity: 0;
+        transform: translateY(24px) rotateX(8deg) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+    }
+}
+
+.login-card {
+    max-width: 460px;
+}
+
+.register-card {
+    max-width: 520px;
+}
+
+.login-header {
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 2rem;
+    text-align: center;
+}
+
+.register-header {
+    background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+    color: #ffffff;
+    padding: 2rem;
+    text-align: center;
+}
+
+.login-body,
+.register-body {
+    padding: 2rem;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #3a86ff 0%, #6366f1 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(58, 134, 255, 0.38), 0 4px 0 #3730a3;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(58, 134, 255, 0.48), 0 5px 0 #3730a3;
+}
+
+.btn-register {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.38), 0 4px 0 #065f46;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(16, 185, 129, 0.48), 0 5px 0 #065f46;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--card-border);
+    color: var(--text-muted);
+}
+
+/* --- Dish Images --- */
+.menu-card-img-wrap {
+    width: 100%;
+    height: 210px;
+    background-color: #f1f5f9;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-menu:hover .menu-card-img {
+    transform: scale(1.08);
+}
+
+.menu-card-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.menu-table-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+}
+
+.detail-dish-img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+}
+
+@media (max-width: 576px) {
+    .profile-avatar-frame {
+        width: 125px;
+        height: 155px;
+    }
+}

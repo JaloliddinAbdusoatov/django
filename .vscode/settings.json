@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/restaurant_app_venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/restaurant_app"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}/restaurant_app"
+  ]
+}

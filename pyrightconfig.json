@@ -1,0 +1,12 @@
+{
+  "include": [
+    "restaurant_app"
+  ],
+  "extraPaths": [
+    "restaurant_app"
+  ],
+  "venvPath": ".",
+  "venv": "restaurant_app_venv",
+  "reportAttributeAccessIssue": "none",
+  "reportIncompatibleVariableOverride": "none"
+}
